@@ -1,5 +1,4 @@
 import mcan
-import python_proto.RL_AMK_Actual_1_pb2 as msg
 import struct
 
 class Frontend:
