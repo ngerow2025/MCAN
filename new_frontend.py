@@ -30,7 +30,7 @@ import threading
 import websockets
 
 class WebSocketServer:
-    def __init__(self, host="localhost", port=8765):
+    def __init__(self, host="localhost", port=8000):
         self.host = host
         self.port = port
         self.connected_clients = set()
@@ -49,6 +49,7 @@ class WebSocketServer:
 
     async def _safe_send(self, ws, data: bytes):
         try:
+            print(ws.state)
             await ws.send(data)
         except Exception as e:
             print(f"Error sending to client {ws.remote_address}: {e}")

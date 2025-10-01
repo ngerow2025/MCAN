@@ -54,7 +54,7 @@ export const createChart = async (divElementId: string | HTMLDivElement) => {
     sciChartSurface.renderableSeries.add(lineSeries);
 
     // Open websocket
-    const ws = new WebSocket("ws://localhost:8765");
+    const ws = new WebSocket("ws://" + window.location.hostname + ":8000");
     ws.binaryType = "arraybuffer";
 
     ws.onopen = () => {
@@ -112,6 +112,7 @@ export const createChart = async (divElementId: string | HTMLDivElement) => {
         }
 
         if (decodedCAN.name == "FL_AMK_Actual_2") {
+            console.log(decodedCAN);
             const yValue = decodedCAN.boundSignals.get("FL_TempMotor")?.value;
             if (yValue === undefined) {
                 console.error(
@@ -119,14 +120,18 @@ export const createChart = async (divElementId: string | HTMLDivElement) => {
                 );
                 return;
             }
-            const xValue = Number(timestamp / 1_000_000n);
-            dataSeries.append(Number(timestamp / 1_000_000n), yValue);
+            const xValueInt = Number(timestamp / 1_000_000n);
+            const xValue = Number(timestamp % 1_000_000n) / 1_000_000 + xValueInt;
+            dataSeries.append(xValue, yValue);
             const xRange = xAxis.visibleRange.diff;
-            if (Number(timestamp / 1_000_000n) > xRange) {
+            console.log(yValue);
+            if (xValue > xRange) {
                 xAxis.visibleRange = new NumberRange(xValue - xRange, xValue);
             }
         }
     };
+
+    console.log("Chart created");
 
     return { sciChartSurface, lineSeries };
 };

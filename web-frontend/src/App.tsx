@@ -8,7 +8,7 @@ function App() {
 
     return (
         <div className='App'>
-            <SciChartReact initChart={createChart} />
+            <SciChartReact initChart={createChart} style={{ width: "800px", height: "600px" }} />
         </div>
     );
 }
